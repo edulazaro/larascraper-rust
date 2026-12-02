@@ -1,0 +1,25 @@
+use async_trait::async_trait;
+use larascraper::{Context, Scraper, ScraperResponse};
+
+/// Scrapes a page and returns the parsed data.
+#[derive(Default)]
+pub struct {{ class }};
+
+#[async_trait]
+impl Scraper for {{ class }} {
+    type Input = String;
+    type Output = String;
+
+    /// Fetch the page and return the scraped result.
+    ///
+    /// The default below returns the fetched HTML. To parse structured data, chain a crawler:
+    ///
+    ///     this.scrape(&url).crawl(YourCrawler::class()).run().await
+    ///
+    /// or extract inline by CSS selector:
+    ///
+    ///     this.scrape(&url).crawl(".selector").texts().await
+    async fn handle(&self, this: &Context, url: String) -> larascraper::Result<ScraperResponse<String>> {
+        this.scrape(&url).run().await
+    }
+}
